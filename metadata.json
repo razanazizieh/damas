@@ -1,0 +1,6 @@
+{
+  "name": "BLANC — Event Design & Creative Studio",
+  "description": "BLANC is a luxury creative event design studio crafting unhurried weddings, intimate private soirées, and sensory brand gatherings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

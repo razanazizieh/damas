@@ -1,0 +1,476 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@config "../tailwind.config.ts";
+
+@custom-variant rtl (&:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *, [lang="ar"], [lang="ar"] *));
+@custom-variant ltr (&:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *, [lang="en"], [lang="en"] *));
+
+@theme {
+  --font-serif: var(--font-serif-family);
+  --font-sans: var(--font-sans-family);
+  --font-script: var(--font-script-family);
+  --font-arabic: var(--font-arabic-family);
+  --font-arabic-logo: var(--font-arabic-logo-family);
+  --font-arabic-accent: var(--font-arabic-logo-family);
+
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  src: local('Times New Roman'), local('Georgia');
+  font-style: normal;
+  font-weight: 400 700;
+  size-adjust: 94%;
+  ascent-override: 99%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  src: local('Times New Roman Italic'), local('Georgia Italic'), local('Times New Roman'), local('Georgia');
+  font-style: italic;
+  font-weight: 400 500;
+  size-adjust: 94%;
+  ascent-override: 99%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Amiri Fallback';
+  src: local('Geeza Pro'), local('Traditional Arabic'), local('Noto Naskh Arabic'), local('Tahoma'), local('Arial');
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 94%;
+  ascent-override: 112%;
+  descent-override: 62%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Gulzar Fallback';
+  src: local('Geeza Pro'), local('Traditional Arabic'), local('Noto Naskh Arabic'), local('Tahoma'), local('Arial');
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 105%;
+  ascent-override: 115%;
+  descent-override: 70%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    font-family: var(--font-serif-family);
+    background-color: var(--warm-white);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-18) var(--ivory);
+    font-size: var(--text-base-ltr);
+    font-weight: 400;
+    letter-spacing: 0em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ivory);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ink-18);
+    border-radius: var(--radius-pill);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-38);
+  }
+
+  .damas-select-listbox,
+  .damas-modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #D8CFC2 transparent;
+  }
+
+  .damas-select-listbox::-webkit-scrollbar,
+  .damas-modal-scroll::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .damas-select-listbox::-webkit-scrollbar-button,
+  .damas-modal-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .damas-select-listbox::-webkit-scrollbar-track,
+  .damas-modal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .damas-select-listbox::-webkit-scrollbar-thumb,
+  .damas-modal-scroll::-webkit-scrollbar-thumb {
+    background: #D8CFC2;
+    border-radius: var(--radius-pill);
+  }
+
+  .damas-select-listbox::-webkit-scrollbar-thumb:hover,
+  .damas-modal-scroll::-webkit-scrollbar-thumb:hover {
+    background: #D8CFC2;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    font-family: var(--font-serif-family);
+    font-size: var(--text-body-ltr);
+    line-height: var(--leading-body-ltr);
+    font-weight: 500;
+    letter-spacing: 0em;
+    color: var(--ink-90);
+    background-color: var(--warm-white);
+    transition: opacity 300ms ease;
+  }
+
+  html.fonts-loading body {
+    opacity: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif-family);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0em;
+    color: var(--ink);
+  }
+
+  p,
+  li {
+    line-height: var(--leading-body-ltr);
+  }
+
+  a,
+  button {
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  main:focus:not(:focus-visible),
+  h1:focus:not(:focus-visible),
+  h2:focus:not(:focus-visible),
+  [role="status"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script-family);
+  letter-spacing: 0em;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic-family);
+  font-weight: 400;
+  letter-spacing: 0em;
+  line-height: var(--leading-body-rtl);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-arabic-logo {
+  font-family: var(--font-arabic-logo-family);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  line-height: 1.6;
+  overflow: visible;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-arabic-accent {
+  font-family: var(--font-arabic-logo-family);
+  font-size: 0.85em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0em;
+  line-height: 1.6;
+  overflow: visible;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="ar"] {
+  direction: rtl;
+  font-family: var(--font-arabic-family);
+  font-size: var(--text-base-rtl);
+  font-weight: 400;
+  line-height: var(--leading-body-rtl);
+  letter-spacing: 0em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="ar"] body {
+  direction: rtl;
+  text-align: start;
+  font-family: var(--font-arabic-family);
+  font-size: var(--text-base-rtl);
+  font-weight: 400;
+  line-height: var(--leading-body-rtl);
+  letter-spacing: 0em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="ar"] .font-sans,
+html[lang="ar"] .font-serif,
+html[lang="ar"] .font-arabic,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] h5,
+html[lang="ar"] h6,
+html[lang="ar"] p,
+html[lang="ar"] li,
+html[lang="ar"] a,
+html[lang="ar"] button,
+html[lang="ar"] span,
+html[lang="ar"] div,
+html[lang="ar"] input,
+html[lang="ar"] textarea,
+html[lang="ar"] select,
+html[lang="ar"] label,
+html[lang="ar"] blockquote,
+html[lang="ar"] figcaption {
+  font-family: var(--font-arabic-family);
+  font-weight: 400 !important;
+  letter-spacing: 0em !important;
+  text-transform: none !important;
+}
+
+html[lang="ar"] ::placeholder {
+  font-family: var(--font-arabic-family);
+  font-weight: 400 !important;
+  letter-spacing: 0em !important;
+}
+
+html[lang="ar"] input,
+html[lang="ar"] textarea,
+html[lang="ar"] select,
+html[lang="ar"] p,
+html[lang="ar"] li {
+  line-height: var(--leading-body-rtl);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  font-weight: 400 !important;
+  line-height: 1.56;
+}
+
+html[lang="ar"] .italic {
+  font-style: normal !important;
+}
+
+html[lang="ar"] .font-script {
+  font-family: var(--font-arabic-family) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0em !important;
+}
+
+html[lang="ar"] .font-arabic-logo {
+  font-family: var(--font-arabic-logo-family) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0em !important;
+  line-height: 1.6 !important;
+  overflow: visible;
+}
+
+html[lang="ar"] .font-arabic-accent {
+  font-family: var(--font-arabic-logo-family) !important;
+  font-size: 0.85em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0em !important;
+  line-height: 1.6 !important;
+  overflow: visible;
+}
+
+@keyframes heroBreatheScale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+.hero-living-scale {
+  transform-origin: 50% 60%;
+  animation: heroBreatheScale 22s ease-in-out infinite alternate;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.hero-living-scale[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+.hero-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.damas-film-grade {
+  filter: url(#damas-35mm-grade);
+}
+
+.editorial-hover-img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.editorial-hover-frame:hover .editorial-hover-img,
+.group:hover .editorial-hover-img,
+.editorial-hover-img:hover {
+  transform: scale(1.035);
+}
+
+.places-swiper.swiper {
+  overflow: visible;
+  --swiper-wrapper-transition-timing-function: linear;
+}
+
+.places-swiper .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+.places-swiper .swiper-slide {
+  width: 74vw;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .places-swiper .swiper-slide {
+    width: 54vw;
+  }
+}
+
+@media (min-width: 768px) {
+  .places-swiper .swiper-slide {
+    width: auto;
+  }
+}
+
+.damas-field-label {
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.damas-field-group:focus-within .damas-field-label {
+  color: #2B211B;
+}
+
+.damas-field,
+input,
+textarea,
+select {
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.damas-field:focus,
+.damas-field:focus-visible,
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  border-bottom-color: #2B211B;
+  box-shadow: none;
+  outline: none !important;
+  border-radius: 0;
+}
+
+.damas-brief-form :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.damas-field[aria-expanded="true"] {
+  border-bottom-color: #2B211B;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none !important;
+  }
+  .damas-field,
+  .damas-field-label,
+  input,
+  textarea,
+  select {
+    transition: none !important;
+  }
+  .hero-living-scale {
+    animation: none !important;
+    transform: none !important;
+  }
+  .editorial-hover-img,
+  .editorial-hover-frame:hover .editorial-hover-img,
+  .group:hover .editorial-hover-img,
+  .editorial-hover-img:hover {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

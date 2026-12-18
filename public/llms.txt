@@ -1,0 +1,38 @@
+# Dāmas (داماس)
+
+> Bilingual (English & Arabic) hospitality and event curatorial house in Damascus, Syria, staging brand launches, official receptions, and private celebrations inside historic palaces, courtyards, stone galleries, rooftops, and orchards.
+
+## Core Identity
+- Brand Name: Dāmas / داماس
+- Location: Al-Malki, Damascus, Syria (serving Damascus and surrounding cities upon request)
+- Languages: English (`/`), Arabic (`/ar`)
+- Operating Hours: Tuesday – Saturday, 10:00 – 18:30 Damascus time
+- Contact: hello@example.com | +963 11 000 0000
+- Note: This web application is an editorial design concept study presenting illustrative venues, commissions, and planning workflows.
+
+## Primary Pages
+- [Home](/) | [الرئيسية](/ar): Philosophy, gathering categories, selected Damascus places carousel, and direct brief link.
+- [Places](/places) | [الأماكن](/ar/places): Curated portfolio of six Damascus architectural settings with guest capacity filters (Up to 80, Up to 150, Up to 300) and technical dossiers.
+- [Our Work](/work) | [أعمالنا](/ar/work): Editorial case study showcase across Brand Launches, Official Receptions, and Private Celebrations.
+- [What We Do](/what-we-do) | [ماذا نفعل](/ar/what-we-do): Three service pillars (Design, Production, Hospitality) and four-stage planning process (Brief, Place, Design, Host).
+- [About](/about) | [من نحن](/ar/about): Story of Dāmas, hosting principles, and craft details.
+- [Host With Us](/brief) | [خططوا مناسبتكم معنا](/ar/brief): Interactive gathering brief form and frequently asked questions.
+
+## Curated Damascus Places
+- The Palace Hall (قاعة القصر): Up to 60 guests (48 seated · 60 reception). Vaulted historic ablaq limestone hall with anteroom; suited for intimate private dinners and diplomatic luncheons.
+- The Damascene House (البيت الدمشقي): Up to 80 guests (60 seated · 80 reception). Covered iwans with open sunlit courtyard and octagonal marble fountain; suited for family celebrations and salon launches.
+- The Stone Gallery (الرواق الحجري): Up to 100 guests (65 seated · 100 reception). Single-level sandstone nave with tall glass bays and preparation wing; suited for perfume, craft, and press salons.
+- The Rooftop Terrace (شرفة السطح): Up to 120 guests (85 seated · 120 reception). Open-air limestone deck overlooking Damascus and Mount Qasioun; suited for sunset launches and milestone suppers.
+- The Orchard Garden (بستان الغوطة): Up to 150 guests (110 seated · 150 reception). Shaded olive and bitter-orange grove with limestone terrace and brass lanterns; suited for long-table garden suppers.
+- The Glass Atrium (البهو الزجاجي): Up to 300 guests (220 seated · 300 reception). Double-height glazed pavilion with shaded stone loggia; suited for institutional galas, cultural forums, and flagship unveilings.
+
+## Service Pillars
+1. Design: Concept direction, architectural layouts, place pairing, seasonal Damascene florals (white jasmine and olive branches), drapery, lighting composition, and printed stationery.
+2. Production: Site surveys, permits coordination, logistics, technical staging, architectural lighting, acoustic engineering, artisan fabrication, and discreet guest flow management.
+3. Hospitality: Seasonal Syrian menus, cardamom coffee, botanical infusions, artisanal sweets, live acoustic ensembles, concierge care, and hand-wrapped parting favors.
+
+## Frequently Asked Questions
+- How far ahead should we plan? Launches and official receptions usually require 4 to 6 weeks; smaller private celebrations can often be arranged sooner.
+- Do you host outside Damascus? Yes, Dāmas is based in Damascus and hosts in other cities upon request.
+- How is pricing set? Every occasion is quoted individually based on place, guest scale, design scope, and production requirements.
+- Can you host a small event? Yes, from intimate dinners to institutional receptions up to 300 guests.

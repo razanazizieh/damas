@@ -1,0 +1,33 @@
+:root {
+  --warm-white: #FBF8F3;
+  --ivory: #FBF8F3;
+  --sand: #F1EADF;
+  --stone: #E6DDD0;
+  --umber: #3A2D24;
+  --ink: #2B211B;
+  --ink-90: rgba(43, 33, 27, 0.9);
+  --ink-75: rgba(43, 33, 27, 0.75);
+  --ink-38: rgba(43, 33, 27, 0.38);
+  --ink-18: rgba(43, 33, 27, 0.18);
+  --gold: #B8935A;
+  --gold-text: #8A6A3A;
+  --gold-light: #DFC496;
+
+  --selection-bg: rgba(184, 147, 90, 0.28);
+  --focus-ring-color: #8A6A3A;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  --font-serif-family: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
+  --font-sans-family: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
+  --font-script-family: "Pinyon Script", "Cormorant Garamond Fallback", cursive;
+  --font-arabic-family: "Amiri", "Amiri Fallback", Georgia, serif;
+  --font-arabic-logo-family: "Gulzar", "Gulzar Fallback", "Amiri", "Amiri Fallback", serif;
+  --text-base-ltr: 16px;
+  --text-body-ltr: 18px;
+  --leading-body-ltr: 1.7;
+  --text-base-rtl: 15.5px;
+  --leading-body-rtl: 1.75;
+
+  --radius-pill: 9999px;
+}
