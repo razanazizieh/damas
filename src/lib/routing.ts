@@ -1,6 +1,8 @@
 import type { MouseEvent } from 'react';
 import type { Language, PageId, PortfolioCategory } from '../data/types';
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
 const PATH_TO_PAGE: Record<string, PageId> = {
   '/': 'home',
   '/index.html': 'home',
@@ -39,9 +41,35 @@ const CATEGORY_TO_QUERY: Record<Exclude<PortfolioCategory, 'All'>, string> = {
   Celebrations: 'celebration',
 };
 
-function normalizePath(rawPath: string): string {
+function stripBase(rawPath: string): string {
   const decoded = decodeURIComponent(rawPath || '/');
-  const trimmed = decoded.toLowerCase().replace(/\/+$/, '');
+  const lower = decoded.toLowerCase();
+  const baseLower = BASE_PATH.toLowerCase();
+
+  if (baseLower && baseLower !== '/') {
+    if (lower === baseLower || lower === `${baseLower}/`) {
+      return '/';
+    }
+    if (lower.startsWith(`${baseLower}/`)) {
+      return decoded.slice(BASE_PATH.length) || '/';
+    }
+  }
+  return decoded;
+}
+
+function withBase(path: string): string {
+  if (!BASE_PATH || BASE_PATH === '/') {
+    return path;
+  }
+  if (path === '/') {
+    return `${BASE_PATH}/`;
+  }
+  return `${BASE_PATH}${path}`;
+}
+
+function normalizePath(rawPath: string): string {
+  const stripped = stripBase(rawPath);
+  const trimmed = stripped.toLowerCase().replace(/\/+$/, '');
   return trimmed || '/';
 }
 
@@ -137,12 +165,12 @@ export function buildPath(
   }
 
   const hash = options?.sectionId ? `#${options.sectionId}` : '';
-  return `${localizedPath}${query}${hash}`;
+  return `${withBase(localizedPath)}${query}${hash}`;
 }
 
 export function buildSwitchedLanguageUrl(nextLang: Language): string {
   if (typeof window === 'undefined') {
-    return nextLang === 'ar' ? '/ar' : '/';
+    return withBase(nextLang === 'ar' ? '/ar' : '/');
   }
   const normalized = normalizePath(window.location.pathname);
   const withoutAr =
@@ -166,7 +194,7 @@ export function buildSwitchedLanguageUrl(nextLang: Language): string {
   const queryString = params.toString();
   const search = queryString ? `?${queryString}` : '';
   const hash = window.location.hash || '';
-  return `${nextPath}${search}${hash}`;
+  return `${withBase(nextPath)}${search}${hash}`;
 }
 
 export function syncHistoryUrl(
