@@ -17,7 +17,7 @@ import type {
 } from './types';
 
 export const DAMAS_IMAGERY = {
-  hero: '/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg',
+  hero: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg`,
   philosophyEditorial: philosophyCourtyardDoor,
   damascusCourtyard: damascusCourtyardPortrait,
   cinematicBanner: damascusQuoteJasmine,
@@ -85,7 +85,7 @@ export const PLACES: PlaceItem[] = [
     id: 'caravanserai-courtyard',
     name: 'The Glass Atrium',
     maxGuests: 300,
-    image: '/assets/aistudio/Gemini_Generated_Image_fcx6t1fcx6t1fcx6_3a26f379.jpg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_fcx6t1fcx6t1fcx6_3a26f379.jpg`,
     copy: {
       en: {
         name: 'The Glass Atrium',
