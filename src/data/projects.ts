@@ -74,8 +74,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Official',
     eventNature: 'Official event',
     venue: 'The Glass Atrium',
-    leadImage:
-      '/assets/aistudio/Gemini_Generated_Image_fcx6t1fcx6t1fcx6_3a26f379.jpg',
+    leadImage: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_fcx6t1fcx6t1fcx6_3a26f379.jpg`,
     copy: {
       en: {
         title: 'Institutional Gala',
