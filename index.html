@@ -12,7 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script>
       document.documentElement.classList.add('fonts-loading');
-      if (window.location.pathname.startsWith('/ar')) {
+      var path = window.location.pathname;
+      if (path.startsWith('/ar') || path.startsWith('/damas/ar')) {
         document.documentElement.lang = 'ar';
         document.documentElement.dir = 'rtl';
         [
@@ -29,54 +30,33 @@
         });
       }
     </script>
-    <!-- <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      crossorigin
-      href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2"
-    /> -->
-    <!-- <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      crossorigin
-      href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2"
-    /> -->
-    <!-- <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      crossorigin
-      href="https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2"
-    /> -->
     <link
       href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Gulzar&family=Pinyon+Script&display=swap"
       rel="stylesheet"
     />
     <meta name="theme-color" content="#3A2D24" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-   <link rel="manifest" href="./site.webmanifest" />
-<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-     <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="./llms.txt" />
     <link
       rel="canonical"
-      href="https://example.com/"
+      href="https://razanazizieh.github.io/damas/"
     />
     <link
       rel="alternate"
       hreflang="en"
-      href="https://example.com/"
+      href="https://razanazizieh.github.io/damas/"
     />
     <link
       rel="alternate"
       hreflang="ar"
-      href="https://example.com/ar"
+      href="https://razanazizieh.github.io/damas/ar"
     />
     <link
       rel="alternate"
       hreflang="x-default"
-      href="https://example.com/"
+      href="https://razanazizieh.github.io/damas/"
     />
     <title>Dāmas — Curated Gatherings in Historic Damascus</title>
     <meta
@@ -89,7 +69,7 @@
     <meta property="og:locale:alternate" content="ar_SY" />
     <meta
       property="og:url"
-      content="https://example.com/"
+      content="https://razanazizieh.github.io/damas/"
     />
     <meta
       property="og:title"
@@ -101,7 +81,7 @@
     />
     <meta
       property="og:image"
-      content="https://example.com/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg"
+      content="https://razanazizieh.github.io/damas/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg"
     />
     <meta
       property="og:image:alt"
@@ -118,7 +98,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://example.com/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg"
+      content="https://razanazizieh.github.io/damas/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg"
     />
     <meta
       name="twitter:image:alt"
@@ -130,11 +110,11 @@
         "@graph": [
           {
             "@type": ["Organization", "ProfessionalService"],
-            "@id": "https://example.com/#organization",
+            "@id": "https://razanazizieh.github.io/damas/#organization",
             "name": "Dāmas",
             "alternateName": "داماس",
-            "url": "https://example.com/",
-            "image": "https://example.com/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg",
+            "url": "https://razanazizieh.github.io/damas/",
+            "image": "https://razanazizieh.github.io/damas/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg",
             "description": "Dāmas curates brand launches, official receptions, and private celebrations inside historic Damascus palaces, courtyards, and serene stone halls.",
             "email": "hello@example.com",
             "telephone": "+963 11 000 0000",
@@ -178,42 +158,42 @@
           },
           {
             "@type": "WebSite",
-            "@id": "https://example.com/#website",
+            "@id": "https://razanazizieh.github.io/damas/#website",
             "name": "Dāmas",
-            "url": "https://example.com/",
+            "url": "https://razanazizieh.github.io/damas/",
             "description": "Dāmas curates brand launches, official receptions, and private celebrations inside historic Damascus palaces, courtyards, and serene stone halls.",
             "inLanguage": ["en", "ar"],
             "publisher": {
-              "@id": "https://example.com/#organization"
+              "@id": "https://razanazizieh.github.io/damas/#organization"
             }
           },
           {
             "@type": "WebPage",
-            "@id": "https://example.com/#webpage",
-            "url": "https://example.com/",
+            "@id": "https://razanazizieh.github.io/damas/#webpage",
+            "url": "https://razanazizieh.github.io/damas/",
             "name": "Dāmas — Curated Gatherings in Historic Damascus",
             "description": "Dāmas curates brand launches, official receptions, and private celebrations inside historic Damascus palaces, courtyards, and serene stone halls.",
             "inLanguage": "en",
             "primaryImageOfPage": {
               "@type": "ImageObject",
-              "url": "https://example.com/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg"
+              "url": "https://razanazizieh.github.io/damas/assets/aistudio/Gemini_Generated_Image_40fbdr40fbdr40fb_22a62fb1.jpg"
             },
             "isPartOf": {
-              "@id": "https://example.com/#website"
+              "@id": "https://razanazizieh.github.io/damas/#website"
             },
             "breadcrumb": {
-              "@id": "https://example.com/#breadcrumb"
+              "@id": "https://razanazizieh.github.io/damas/#breadcrumb"
             }
           },
           {
             "@type": "BreadcrumbList",
-            "@id": "https://example.com/#breadcrumb",
+            "@id": "https://razanazizieh.github.io/damas/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Dāmas",
-                "item": "https://example.com/"
+                "item": "https://razanazizieh.github.io/damas/"
               }
             ]
           }
